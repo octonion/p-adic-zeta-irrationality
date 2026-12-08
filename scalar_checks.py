@@ -84,3 +84,34 @@ for js, c in cubic.items():
         deriv[key] = deriv.get(key, 0) + c
 assert {j: c for j, c in deriv.items() if c} == {(0, 2, 5): 12, (1, 1, 5): -9}
 print("Weight-five cubic and derivative verified")
+
+
+# Independent coefficient test motivated by octonion/p-adic-zeta-irrationality#1.
+# The constant eta is a formal test input, never a claimed zeta value.
+def sigma(n, k):
+    return sum(F(d) ** k for d in range(1, n + 1, 2) if n % d == 0)
+
+
+def defect(row, n):
+    return row[n] - (row[n // 17] / 17**5 if n % 17 == 0 else 0)
+
+
+E = [F(-7, 240)] + [sigma(n, 3) for n in range(1, 61)]
+J = [F(0)] + [sigma(n, -5) for n in range(1, 61)]
+assert all(defect(J, n).denominator % 17 for n in range(1, 61))
+for eta in (0, 1):
+    K = [F(eta)] + J[1:]
+    H = [sum(E[j] * K[n - j] for j in range(n + 1)) for n in range(61)]
+    full = []
+    for n in range(1, 61):
+        v = 17**5 * defect(H, n)
+        assert v.denominator % 17
+        if v.numerator % 17:
+            full.append(n)
+    print(
+        "eta",
+        eta,
+        "exceptions to full depth from 17 to 60:",
+        sorted(set(range(17, 61)) - set(full)),
+    )
+    assert full == [n for n in range(17, 61) if eta or n % 17]

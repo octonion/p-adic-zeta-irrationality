@@ -20,6 +20,19 @@ The free order is 7. Evaluation gives $f^{11}$. Dividing by 7 gives a scalar coe
 
 This example refutes the inference from these formal properties alone. It does not construct a genuine modular source or disprove the proposed modular window. A proof using special properties of the modular frame would need to establish them for the entire pivot lattice.
 
+## A weighted series at level two
+
+[keithadler's issue #1](https://github.com/octonion/p-adic-zeta-irrationality/issues/1) reports a discrepancy between raw and weighted series. The [exact coefficient test](scalar_checks.py) independently reconstructs the following example. Take the manuscript's $J=J_{2,5}$, a **test** constant $\eta$, and
+
+```math
+E=-\frac{7}{240}+\sum_{n\ge1}\left(\sum_{\substack{d\mid n\\2\nmid d}}d^3\right)q^n,\qquad H=E(\eta+J).
+```
+
+For $A=J,H$ form $A(q)-17^{-5}A(q^{17})$. The raw difference is integral at 17 through degree 60. For the weighted difference and $\eta=1$ every coefficient from degree 17 through 60 has valuation $-5$. With $\eta=0$ the exceptions in that interval are 17, 34 and 51.
+
+At degree 18 there is no contribution from the substituted series. The only nonintegral product is the linear coefficient of $E$, which is 1, times $[q^{17}]J=1+17^{-5}$. This explains the pole without numerical approximations. Neither test constant is being identified with the zeta value. This is a coefficient test, not a pivot construction. The separate pivot searches reported in the issue have no attached scripts and are not used as certificates here.
+
+
 ## A separate issue with lower digits
 
 Even before substitution, grouping contributions of the same formal weight requires care. At a single monomial, use canonical base-seven digits in the three numerators.
