@@ -21,7 +21,7 @@
   linkcolor=blue!55!black,
   citecolor=blue!55!black,
   urlcolor=blue!55!black,
-  pdftitle={Hybrid arithmetic holonomy and twenty-two individual p-adic zeta values},
+  pdftitle={Incomplete argument - Hybrid arithmetic holonomy and twenty-two individual p-adic zeta values},
   pdfauthor={Christopher D. Long}
 }
 
@@ -100,57 +100,45 @@
 \title{Hybrid arithmetic holonomy and\\
 twenty-two individual $p$-adic zeta values}
 \author{Christopher D. Long}
-\date{Re-audited product-digit repaired research draft --- 24 August 2026}
+\date{Incomplete argument --- joint audit of 8 December 2026}
+\makeatletter
+\def\ps@review{\def\@oddhead{\hfil\small\itshape Research draft --- scalar prime window unproved\hfil}
+\let\@evenhead\@oddhead\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{review}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We develop a hybrid finite-place refinement of arithmetic holonomy for the
-Eisenstein--Eichler connection on the genus-zero modular curves
-$X_0(p)$, $p\in\{2,3,5,7\}$.  The denominator staircase of the Eichler
-primitive cannot be realized by globally defined scalar solution coordinates:
-the nonzero modular weights create a genuine torus obstruction.  We instead
-use two different local mechanisms.  At auxiliary primes below a cutoff, the
-Hasse invariant algebraizes the unipotent comparison coordinate modulo the
-prime and a genuine-source rank--nullity argument produces one
-determinant-level saving on a large source kernel.  Above the cutoff, we keep the calculation on the algebraic de Rham
-frame torsor; exact divided-Frobenius relations for the raw Eichler rows and a
-coefficient-ring Taylor no-backflow lemma recover the Calegari--Dimitrov--Tang
-prime window without scalarizing the packet.  The resulting arithmetic cost is
-\[
- \tau_{p,s}(\xi)=\frac{2}{(s+1)^2}
- \left(S_{p,s}(\xi)+s I^{s+1}_{\xi}(\xi)\right),
-\]
-where $S_{p,s}$ is the small-prime Hasse-codimension cost and
-$I^{s+1}_{\xi}$ is the published prime-window function.  Combining this with
-Calegari's overconvergent Eisenstein family, Buzzard's analytic continuation,
-an exact modular Jensen formula, and Bost's slopes inequality proves the
-irrationality of at least twenty-two individual Kubota--Leopoldt values:
-\[
- \zeta_2(s)\quad(3\le s\le29,\ s\text{ odd}),\qquad
- \zeta_3(s)\quad(3\le s\le11,\ s\text{ odd}),
-\]
-\[
- \zeta_5(3),\quad \zeta_5(5),\quad \zeta_7(3).
-\]
-Every numerical inequality is supplied with an independent rational
-fixed-point interval certificate.  No opposite Hodge filtration, rational Tate
-scalarization, or rowwise transport of literal $n^e$ denominators is used.
+We study a possible hybrid arithmetic holonomy bound for individual
+Kubota--Leopoldt values. A genuine-source Hasse kernel at small primes
+and a proposed large-prime window lead to twenty-two positive numerical
+margins. \textbf{The proof of the window is incomplete.} The arithmetic
+type and the resulting list of irrationalities are unproved by this draft.
 \end{abstract}
 
 \medskip
-\noindent\textbf{Audit status.}
-The proof isolates five published interfaces: Calegari's overconvergent
-Eisenstein family, Buzzard's finite-slope continuation theorem, Katz's Hasse
-invariant formalism, the de Rham frame-torsor/Gauss--Manin construction of
-Graham--Pilloni--Rodrigues Jacinto, and the Bost--Charles/CDT slopes and
-prime-window estimates.  The canonical BGG lift, single-action deepest-row
-projection, genuine-source Hasse kernel, hybrid local lattices, full-product
-pole-grade Cartier argument, collision calculation, and all numerical
-applications are proved in the manuscript.  Because the conclusions include
-individual irrationality statements beyond the classical cases, independent
-specialist review remains appropriate before publication.
+\noindent\textbf{How to read this revision.}
+The following sections preserve the proposed derivation for review.
+All claims relying on the windows are conditional on establishing them
+and the remaining geometric and analytic inputs. The audit locates a
+break in the argument. It makes no assertion against the target statements
+or results proved by other methods.
+
+\medskip
+\noindent\textbf{Where the argument stops.}
+In \cref{prop:Cartier} the pivot is a scalar
+after evaluating the moving frame. Its lower coefficients vanish there.
+The block estimates require vanishing before evaluation, or an independent
+order bound for the contracted scalar coefficients. Neither implication
+has been established. For instance take $\ell=7$, $D=2$, $C=0$,
+$\Gamma=(u-1)z$ and $z=t^7$. With $u$ free the order is $7$.
+At the integral unit $u=1+t^4$ it is $11$, outside the proposed block
+$[7,9]$. This tests the inference alone, not the existence of a modular
+pivot of that form. In lower pole grades one must also control carries
+when summing separately digitized products. See the accompanying audit
+for details and the scope of the numerical checks.
 
 \tableofcontents
 
@@ -164,9 +152,9 @@ and independently by an Ap\'ery-type construction.  General results also give
 many irrational values or finite alternatives, but usually do not identify a
 large fixed list of individual values; see, for example,
 \cite{Lai2025,LaiLupuSprang2025,LaiSprang2025}.  We do not attempt a complete
-priority analysis here.  Our theorem is the following fixed list.
+priority analysis here.  Our target is the following fixed list.
 
-\begin{theorem}[Twenty-two individual values]\label{thm:main}
+\begin{theorem}[Conditional: Twenty-two individual values]\label{thm:main}
 The following $p$-adic numbers are irrational:
 \[
 \begin{aligned}
@@ -238,7 +226,7 @@ Thus, when $c_p\xi<1$,
 \]
 The main arithmetic statement is as follows.
 
-\begin{theorem}[Hybrid arithmetic holonomy]\label{thm:hybrid-holonomy}
+\begin{theorem}[Conditional: Hybrid arithmetic holonomy]\label{thm:hybrid-holonomy}
 Fix $p\in\{2,3,5,7\}$ and an odd $s\ge3$.  Under the assumption
 $\zeta_p(s)\in\Q$, let $\boldsymbol\phi$ be admissible adelic continuation
 templates for the rank-$m=s+1$ Eisenstein--Eichler leaf, with derivative width
@@ -298,7 +286,7 @@ interfaces and fixes notation.  \Cref{sec:packet} constructs the algebraic
 Eisenstein--Eichler packet and proves its raw arithmetic, BGG realization,
 functional rank, and zero estimate.  \Cref{sec:sources} constructs the global
 source and proves the fixed-data descent and single-action projection bridges.  The small-prime Hasse
-kernel and large-prime torsor Cartier theorem are developed in
+kernel and proposed large-prime torsor Cartier bound are developed in
 \cref{sec:hybrid-local}.  \Cref{sec:bost} assembles these local estimates by
 Bost's slopes inequality.  Analytic continuation and the exact collision
 energy are proved in \cref{sec:continuation,sec:collision}; the twenty-two
@@ -354,7 +342,7 @@ assembly of \cite[Theorem~2.6 and Section~2.3]{CDT2025}; and the
 Chudnovsky--Osgood estimate and scalar source, pivot-height, and prime-window
 formulas of \cite[Theorem~3.2.13 and Section~7.3, especially
 (7.3.7) and (7.3.14)--(7.3.16)]{CDT2024}.  The scalar local-denominator
-hypothesis is replaced by the hybrid finite-place theorem proved here; once
+hypothesis is replaced by the proposed hybrid finite-place estimate. Once
 the interval window is obtained, the CDT prime-number-theorem summation is
 used without alteration.
 \end{enumerate}
@@ -1669,12 +1657,12 @@ $\varphi_\ell(f)=f^\ell+\ell\Delta_\ell(f)$ gives the exact identity
 \end{equation}
 Indeed a digit $B_{e,\nu}$ in the $t$th Taylor term carries the factor
 $\ell^{\nu+t-e}$ and hence has pole grade $b=e-\nu-t$; grouping all terms of
-fixed $b$ gives \eqref{eq:pole-symbol}.  Since $\ell>s$, every $t!$ occurring
+fixed $b$ gives \eqref{eq:pole-symbol} as a formal grouping. Carries from higher grades must still be accounted for before identifying this expression with the actual scalar digit.  Since $\ell>s$, every $t!$ occurring
 here is a unit.  Notice that digitizing the full product $B_e$, rather than
 $Q_{e,\lambda}$ alone, also records positive $\ell$-adic valuations of the
 integral coefficients of $R_{e,<\ell}$.
 
-\begin{proposition}[Torsor Cartier strictness]\label{prop:Cartier}
+\begin{proposition}[Open step: Torsor Cartier strictness]\label{prop:Cartier}
 For the actual pole grade $a$, the coefficient of $f^{\widetilde n}$ in
 $\Gamma_a(f,f^\ell)$ is nonzero.  Consequently there exist
 \[
@@ -1693,19 +1681,19 @@ Hence the positive denominator penalty satisfies
 \end{equation}
 \end{proposition}
 
-\begin{proof}
+\par\medskip\noindent\textit{Attempted proof.}
+
 The shifted scalar series has expansion
 \[
  \widetilde F_\lambda
  =c_nf^{\widetilde n}+O(f^{\widetilde n+1}).
 \]
-For every $k<\widetilde n$ its $f^k$-coefficient is zero.  Taking successive
-positive pole-grade symbols of that zero coefficient shows
+For every $k<\widetilde n$ its $f^k$-coefficient is zero.  The missing step is to show that this scalar vanishing implies
 \[
  \Pi_b(f)\in f^{\widetilde n}A[[f]]
  \qquad(1\le b\le s).
 \]
-We prove by descending induction on $b$ that
+Assuming this transfer and the pole-symbol identities, descending induction would give
 \begin{equation}\label{eq:pole-grade-induction}
  \Gamma_b(f,f^\ell)\in f^{\widetilde n}A[[f]],
  \qquad
@@ -1747,7 +1735,8 @@ The positive integer $n-j=\ell r$ lies in
 $[\max\{n-D-C,1\},n+C]$, so the $\ell$-adic valuation of the lcm of this
 interval is at least one.  Since $a\le s$, this proves
 \eqref{eq:large-local-height}.
-\end{proof}
+\par\noindent\textbf{Status.} The scalar order transfer above remains open.
+
 
 \begin{remark}[Signed height versus positive penalty]
 Bost's local height is the signed quantity
@@ -1796,7 +1785,7 @@ $C$-width changes the prime sum by $O_{p,s}(D\log D)$, because only fixed
 boundary integers are added for each of $O_s(D)$ pivots.
 \end{proof}
 
-\begin{theorem}[Hybrid finite-place theorem]\label{thm:hybrid-local}
+\begin{theorem}[Conditional: Hybrid finite-place theorem]\label{thm:hybrid-local}
 For the hybrid source lattice, the finite-place contributions satisfy
 \[
  \widehatdeg M_D^{\mathrm{hyb}}
@@ -1859,7 +1848,7 @@ is the leading-coefficient passage in
 \cite[(7.3.14)--(7.3.16)]{CDT2024}, with the adelic normalization above.
 \end{proof}
 
-\begin{proof}[Proof of \cref{thm:hybrid-holonomy}]
+\begin{proof}[Conditional derivation of \cref{thm:hybrid-holonomy}]
 Bost's slopes inequality, in the form of
 \cite[(7.3.16)]{CDT2024}, gives
 \[
@@ -2061,7 +2050,7 @@ $p$&$s$&$\xi$&$\tau_{p,s}(\xi)$&$Y$& certified lower bound\\
 \end{longtable}
 \endgroup
 
-\begin{proof}[Proof of \cref{thm:main}]
+\begin{proof}[Conditional derivation of \cref{thm:main}]
 Fix one row of \cref{tab:22} and suppose $\zeta_p(s)\in\Q$.  By
 \cref{thm:continuation,prop:Jensen}, the templates have width and energy
 \eqref{eq:Lambda-energy}.  Apply \cref{thm:hybrid-holonomy} with the displayed
@@ -2117,7 +2106,7 @@ rank--nullity saving, fixed-width cutoff control, and determinant cost.\\
 Large-prime arithmetic & Internal,
 \cref{lem:no-backflow,lem:pivot-truncation,prop:Cartier}
 & Truncates before taking pole grades, digitizes each full truncated product,
-and gives the torsor-valued Cartier window without scalarization.\\
+but does not establish the scalar window.\\
 Collision energy & Internal, \cref{prop:Jensen}
 & Gives the exact complex Bost--Charles energy.\\
 Numerics & Appendix~\ref{app:certificate}
