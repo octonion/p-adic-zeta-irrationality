@@ -9,7 +9,7 @@ Write $s=2r+1$, $t=2r$, $\theta=q(d/dq)$ and let $\eta$ be a constant. For $1\le
 ```math
 K=\eta+\sum_{n\ge1}\left(\sum_{\substack{d\mid n\\p\nmid d}}d^{-s}\right)q^n,\qquad
 a_j=\frac{(t-j)!}{t!}\theta^j K,\qquad
-D_h=\det(a_{i+j})_{0\le i,j<h}.
+D_h=\det(a_{i+j})_{0\le i,j\le h-1}.
 ```
 
 Only the top left entry contains $\eta$, so every determinant is affine in this constant. At maximal size,
@@ -41,7 +41,7 @@ For weight five put $K_j=\theta^jK$. Expansion gives
 At $\eta=0$ the coefficient of $q^h$ is the following nonzero rational number, with $\alpha=t-2h+2$.
 
 ```math
-\det\left(\frac{(t-i-j)!}{t!}\right)_{0\le i,j<h}
+\det\left(\frac{(t-i-j)!}{t!}\right)_{0\le i,j\le h-1}
 =\frac{\prod_{j=0}^{h-1}j!(\alpha+j)!}{(t!)^h}.
 ```
 
@@ -56,7 +56,7 @@ w_j=H^r\sum_{k=0}^j\binom jk x^{j-k}(-H^{-1})^k a_k.
 The new matrix is $H^r P M_h P^{\mathsf T}$ with $M_h=(a_{i+j})$ and $P_{ik}=\binom ik x^{i-k}(-H^{-1})^k$ for $k\le i$, zero otherwise. Binomial convolution gives the entries. Taking the triangular determinant gives
 
 ```math
-\det(w_{i+j})_{0\le i,j<h}=H^{h(r-h+1)}D_h.
+\det(w_{i+j})_{0\le i,j\le h-1}=H^{h(r-h+1)}D_h.
 ```
 
 ## A nested denominator bound
