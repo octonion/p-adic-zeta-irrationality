@@ -1,0 +1,10 @@
+{
+  "symbolic_differential_equations": 5,
+  "symbolic_contraction_coefficients": 15,
+  "fricke_constant": "-13/243",
+  "modular_series_checks": 3,
+  "series_terms": 80,
+  "series_modulus": 1000000007,
+  "passed": true,
+  "scope": "Symbolic system identities are exact. Finite q-series checks supplement the valence proofs."
+}

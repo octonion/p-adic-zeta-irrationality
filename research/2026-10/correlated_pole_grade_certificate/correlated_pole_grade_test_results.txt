@@ -1,0 +1,1 @@
+{'contact_polynomials_tested': 28, 'toy_model': {'s': 3, 'ell': 5, 'D': 2, 'N': 17}, 'source_columns': 12, 'detected_rank': 12, 'primitive_pivot_valuations': [0, 0, 0, 0, 0, -3, -3, -3, -3, -3, -2, -2], 'actual_scalar_loss': 19, 'contact_upper_bound': 22, 'old_tail_upper_bound': 27, 'scope': 'Exact toy algebra; not the modular source.'}
