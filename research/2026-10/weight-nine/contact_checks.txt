@@ -1,0 +1,7 @@
+Constraint rank 4 kernel dimension 2
+Integral polynomial basis: [(2*x + 1)*(2*x**2 + 2*x + 1), x**4]
+Target residue matrix Matrix([[0, 2], [2, -2]]) det -4
+Pure zeta_2(9) moment matrix: Matrix([[1572864, -1720320*X - 1582080], [-1720320*X - 1582080, 1720320*X + 1591296]])
+Determinant polynomial: -9437184*(313600*X**2 + 290080*X + 9)
+Discriminant: 7493110677297242623180800
+CONTACT/PURITY/NONZERO-POLYNOMIAL CHECKS: PASS

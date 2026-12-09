@@ -1,0 +1,2 @@
+{'n': 1, 'degree_budget': 13, 'source_dimension': 2, 'constraint_rank': 12, 'target_matrix_nonsingular': True, 'log_coefficient_l1': 152.07357613934926, 'log_odd_denominator': 22.406110355992055} no rational root mod None seconds 0.012029647827148438
+{'n': 3, 'degree_budget': 37, 'source_dimension': 6, 'constraint_rank': 32, 'target_matrix_nonsingular': True, 'log_coefficient_l1': 6046.731626556354, 'log_odd_denominator': 366.6572279853537} no rational root mod 47 seconds 0.3471720218658447

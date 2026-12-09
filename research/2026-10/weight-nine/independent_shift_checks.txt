@@ -1,0 +1,4 @@
+Three exact rational reconstructions: PASS
+derivative 3 actual v2 261 v37 rho -1 v37 target coeff 0
+derivative 5 actual v2 244 v37 rho -3 v37 target coeff 0
+seconds 0.26720595359802246

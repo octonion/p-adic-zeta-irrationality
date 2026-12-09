@@ -1,0 +1,24 @@
+[
+  {
+    "n": 1,
+    "dimension": 2,
+    "polynomial_degree": 13,
+    "mahler_lattice_content_v2": -21,
+    "valuation_lower_bound": 4,
+    "valuation_lower_bound_times_log2": 2.772588722239781,
+    "log_coefficient_l1": 113.89459194781521,
+    "log_odd_denominator": 27.822210758196476,
+    "certified_bound_surplus": -138.94421398377193
+  },
+  {
+    "n": 3,
+    "dimension": 6,
+    "polynomial_degree": 37,
+    "mahler_lattice_content_v2": -184,
+    "valuation_lower_bound": 118,
+    "valuation_lower_bound_times_log2": 81.79136730607354,
+    "log_coefficient_l1": 1149.6599594901418,
+    "log_odd_denominator": 445.57165912681324,
+    "certified_bound_surplus": -1513.4402513108816
+  }
+]

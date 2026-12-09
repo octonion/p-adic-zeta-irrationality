@@ -1,0 +1,5 @@
+symbolic identities: PASS (quadratic and matrix identities s=3,...,29)
+factorial Hankel nonvanishing constants: PASS
+fractional coefficient denominator checks: PASS (369 coefficients)
+quadratic conductor checks: PASS (486 coefficients)
+independent Smith normal forms: PASS (168 matrices)

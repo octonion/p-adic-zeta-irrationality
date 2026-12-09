@@ -23,3 +23,5 @@ All 22 numerical margins are strictly positive for the proposed arithmetic cost.
 Run `make verify` with Python 3.10 or newer, Make, `sha256sum` and `cmp`. The target checks the [manifest](hybrid_rational_interval_certificate_sha256.txt), reruns the [original verifier](hybrid_rational_interval_certificate.py), compares its [saved output](hybrid_rational_interval_certificate_output.txt) byte for byte and runs the [scalar algebra checks](scalar_checks.py). The original verifier uses only Python's standard library.
 
 With both repositories checked out side by side, run `make joint` from the density checkout for the independent ball-arithmetic comparison of both manuscripts. That target also needs `uv`.
+
+The [October research and verification code](research/2026-10/) develops the scalar and determinant approaches and audits the prime-window obstruction.
