@@ -1,0 +1,95 @@
+[
+  {
+    "prime": 2,
+    "weights": [
+      3
+    ],
+    "rank_coefficient_m": 4,
+    "xi_exact": "10/7",
+    "attained_in_open_interval": true,
+    "source_cost_exact": "515/49",
+    "tail_cost_exact": "486/49",
+    "minimum_tau_tail_exact": "143/56",
+    "decimal_display": 2.5535714285714284,
+    "interpretation": "Window-free arithmetic upper bound, not an irrationality certificate."
+  },
+  {
+    "prime": 5,
+    "weights": [
+      3
+    ],
+    "rank_coefficient_m": 4,
+    "xi_exact": "5/4",
+    "attained_in_open_interval": true,
+    "source_cost_exact": "305/32",
+    "tail_cost_exact": "363/32",
+    "minimum_tau_tail_exact": "167/64",
+    "decimal_display": 2.609375,
+    "interpretation": "Window-free arithmetic upper bound, not an irrationality certificate."
+  },
+  {
+    "prime": 2,
+    "weights": [
+      3,
+      5
+    ],
+    "rank_coefficient_m": 9,
+    "xi_exact": "2",
+    "attained_in_open_interval": true,
+    "source_cost_exact": "59",
+    "tail_cost_exact": "237/2",
+    "minimum_tau_tail_exact": "355/81",
+    "decimal_display": 4.382716049382716,
+    "interpretation": "Window-free arithmetic upper bound, not an irrationality certificate."
+  },
+  {
+    "prime": 2,
+    "weights": [
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17,
+      19,
+      21,
+      23,
+      25,
+      27,
+      29
+    ],
+    "rank_coefficient_m": 225,
+    "xi_exact": "142/37",
+    "attained_in_open_interval": true,
+    "source_cost_exact": "23037441/1369",
+    "tail_cost_exact": "1613064873/2738",
+    "minimum_tau_tail_exact": "2989441/124875",
+    "decimal_display": 23.939467467467466,
+    "interpretation": "Window-free arithmetic upper bound, not an irrationality certificate."
+  },
+  {
+    "prime": 2,
+    "weights": [
+      101,
+      103,
+      105,
+      107,
+      109,
+      111,
+      113,
+      115,
+      117,
+      119
+    ],
+    "rank_coefficient_m": 1101,
+    "xi_exact": "794/249",
+    "attained_in_open_interval": true,
+    "source_cost_exact": "23858066345/62001",
+    "tail_cost_exact": "8489095981559/124002",
+    "minimum_tau_tail_exact": "11428128667/100612683",
+    "decimal_display": 113.58536842715942,
+    "interpretation": "Window-free arithmetic upper bound, not an irrationality certificate."
+  }
+]
