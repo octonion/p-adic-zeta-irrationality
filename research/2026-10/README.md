@@ -13,3 +13,5 @@ From each directory run the commands in its manuscript or README. The scalar rep
 - [Higher Hasse contact and the irrationality of zeta_3(5)](zeta3_5_audit_and_draft/).
 
 
+
+- [Scalar pivot denominators on prefixes](scalar-prefix-denominators/) gives the packet bound, its scaling integral and an exact lattice check.
