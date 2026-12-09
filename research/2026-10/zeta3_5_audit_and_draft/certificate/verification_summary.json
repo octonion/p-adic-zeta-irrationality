@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "scope": "Finite checks; not formal proof verification.",
+  "checks": [
+    {
+      "script": "verify_scalar_system.py",
+      "result": "scalar_system_results.json",
+      "matched_archive": true,
+      "sha256": "8cbb81be2815dde07e920bd2662b5a9fa7492c28f64415d6cbc491aaf36ab404"
+    },
+    {
+      "script": "verify_margin.py",
+      "result": "margin_results.json",
+      "matched_archive": true,
+      "sha256": "cb00fdef275120ffa067c827938f62e4b627e7e54c67516aec423583accb62f4"
+    },
+    {
+      "script": "native_contact_check.py",
+      "result": "native_contact_results.json",
+      "matched_archive": true,
+      "sha256": "4f4e30348f9b4a2ade3b6832487c930e432caf0cfd44ff9170be29c20cbd79d9"
+    },
+    {
+      "script": "native_matrix_check.py",
+      "result": "native_matrix_results.json",
+      "matched_archive": true,
+      "sha256": "86d9d5b79ea1179f1357b934da23d60810f5f64d4523f5c6a0644b569ca277e8"
+    }
+  ]
+}

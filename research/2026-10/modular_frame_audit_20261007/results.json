@@ -1,0 +1,54 @@
+{
+  "status": "Exact finite checks passed; no irrationality or scalar-profile conclusion.",
+  "counts": {
+    "hasse_lucas": 24,
+    "hasse_simple_roots": 24,
+    "frame_characters": 245,
+    "actual_top_coordinate_pole": 21
+  },
+  "total": 314,
+  "top_coordinate_examples": [
+    {
+      "ell": 7,
+      "first_nonintegral_degree": 15,
+      "valuation": -3,
+      "scaled_leading_residue": 1
+    },
+    {
+      "ell": 11,
+      "first_nonintegral_degree": 23,
+      "valuation": -3,
+      "scaled_leading_residue": 8
+    },
+    {
+      "ell": 13,
+      "first_nonintegral_degree": 27,
+      "valuation": -3,
+      "scaled_leading_residue": 8
+    },
+    {
+      "ell": 17,
+      "first_nonintegral_degree": 35,
+      "valuation": -3,
+      "scaled_leading_residue": 8
+    },
+    {
+      "ell": 19,
+      "first_nonintegral_degree": 39,
+      "valuation": -3,
+      "scaled_leading_residue": 8
+    },
+    {
+      "ell": 23,
+      "first_nonintegral_degree": 47,
+      "valuation": -3,
+      "scaled_leading_residue": 8
+    },
+    {
+      "ell": 29,
+      "first_nonintegral_degree": 59,
+      "valuation": -3,
+      "scaled_leading_residue": 8
+    }
+  ]
+}

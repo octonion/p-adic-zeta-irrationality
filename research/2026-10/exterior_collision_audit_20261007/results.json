@@ -1,0 +1,470 @@
+{
+  "status": "Passed exact finite checks. No zeta irrationality or scalar-profile asymptotic is certified.",
+  "counts": {
+    "hasse_coprimality": 8,
+    "full_jet_rank": 176,
+    "enlarged_polynomial_tail_rank": 176,
+    "native_vandermonde": 31,
+    "synthetic_symmetric_shear": 72,
+    "integral_perturbation": 6,
+    "short_native_minor": 7
+  },
+  "total_checks": 476,
+  "rank_records": [
+    {
+      "ell": 5,
+      "s": 3,
+      "D": 1,
+      "jet_cutoff_inclusive": 7,
+      "rank": 6,
+      "collision_rank_mod_degree_D_polynomials": 4,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 4
+    },
+    {
+      "ell": 5,
+      "s": 3,
+      "D": 2,
+      "jet_cutoff_inclusive": 8,
+      "rank": 9,
+      "collision_rank_mod_degree_D_polynomials": 6,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 4
+    },
+    {
+      "ell": 7,
+      "s": 3,
+      "D": 1,
+      "jet_cutoff_inclusive": 9,
+      "rank": 6,
+      "collision_rank_mod_degree_D_polynomials": 4,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 4
+    },
+    {
+      "ell": 7,
+      "s": 3,
+      "D": 2,
+      "jet_cutoff_inclusive": 10,
+      "rank": 9,
+      "collision_rank_mod_degree_D_polynomials": 6,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 6
+    },
+    {
+      "ell": 7,
+      "s": 3,
+      "D": 3,
+      "jet_cutoff_inclusive": 11,
+      "rank": 12,
+      "collision_rank_mod_degree_D_polynomials": 8,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 6
+    },
+    {
+      "ell": 7,
+      "s": 5,
+      "D": 1,
+      "jet_cutoff_inclusive": 17,
+      "rank": 10,
+      "collision_rank_mod_degree_D_polynomials": 8,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 8
+    },
+    {
+      "ell": 7,
+      "s": 5,
+      "D": 2,
+      "jet_cutoff_inclusive": 18,
+      "rank": 15,
+      "collision_rank_mod_degree_D_polynomials": 12,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 12
+    },
+    {
+      "ell": 7,
+      "s": 5,
+      "D": 3,
+      "jet_cutoff_inclusive": 19,
+      "rank": 20,
+      "collision_rank_mod_degree_D_polynomials": 16,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 12
+    },
+    {
+      "ell": 11,
+      "s": 3,
+      "D": 1,
+      "jet_cutoff_inclusive": 13,
+      "rank": 6,
+      "collision_rank_mod_degree_D_polynomials": 4,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 4
+    },
+    {
+      "ell": 11,
+      "s": 3,
+      "D": 4,
+      "jet_cutoff_inclusive": 16,
+      "rank": 15,
+      "collision_rank_mod_degree_D_polynomials": 10,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 10
+    },
+    {
+      "ell": 11,
+      "s": 3,
+      "D": 5,
+      "jet_cutoff_inclusive": 17,
+      "rank": 18,
+      "collision_rank_mod_degree_D_polynomials": 12,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 10
+    },
+    {
+      "ell": 11,
+      "s": 5,
+      "D": 1,
+      "jet_cutoff_inclusive": 25,
+      "rank": 10,
+      "collision_rank_mod_degree_D_polynomials": 8,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 8
+    },
+    {
+      "ell": 11,
+      "s": 5,
+      "D": 4,
+      "jet_cutoff_inclusive": 28,
+      "rank": 25,
+      "collision_rank_mod_degree_D_polynomials": 20,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 20
+    },
+    {
+      "ell": 11,
+      "s": 5,
+      "D": 5,
+      "jet_cutoff_inclusive": 29,
+      "rank": 30,
+      "collision_rank_mod_degree_D_polynomials": 24,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 20
+    },
+    {
+      "ell": 13,
+      "s": 3,
+      "D": 1,
+      "jet_cutoff_inclusive": 15,
+      "rank": 6,
+      "collision_rank_mod_degree_D_polynomials": 4,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 4
+    },
+    {
+      "ell": 13,
+      "s": 3,
+      "D": 5,
+      "jet_cutoff_inclusive": 19,
+      "rank": 18,
+      "collision_rank_mod_degree_D_polynomials": 12,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 12
+    },
+    {
+      "ell": 13,
+      "s": 3,
+      "D": 6,
+      "jet_cutoff_inclusive": 20,
+      "rank": 21,
+      "collision_rank_mod_degree_D_polynomials": 14,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 12
+    },
+    {
+      "ell": 13,
+      "s": 5,
+      "D": 1,
+      "jet_cutoff_inclusive": 29,
+      "rank": 10,
+      "collision_rank_mod_degree_D_polynomials": 8,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 8
+    },
+    {
+      "ell": 13,
+      "s": 5,
+      "D": 5,
+      "jet_cutoff_inclusive": 33,
+      "rank": 30,
+      "collision_rank_mod_degree_D_polynomials": 24,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 24
+    },
+    {
+      "ell": 13,
+      "s": 5,
+      "D": 6,
+      "jet_cutoff_inclusive": 34,
+      "rank": 35,
+      "collision_rank_mod_degree_D_polynomials": 28,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 24
+    },
+    {
+      "ell": 17,
+      "s": 3,
+      "D": 1,
+      "jet_cutoff_inclusive": 19,
+      "rank": 6,
+      "collision_rank_mod_degree_D_polynomials": 4,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 4
+    },
+    {
+      "ell": 17,
+      "s": 3,
+      "D": 7,
+      "jet_cutoff_inclusive": 25,
+      "rank": 24,
+      "collision_rank_mod_degree_D_polynomials": 16,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 16
+    },
+    {
+      "ell": 17,
+      "s": 3,
+      "D": 8,
+      "jet_cutoff_inclusive": 26,
+      "rank": 27,
+      "collision_rank_mod_degree_D_polynomials": 18,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 16
+    },
+    {
+      "ell": 17,
+      "s": 5,
+      "D": 1,
+      "jet_cutoff_inclusive": 37,
+      "rank": 10,
+      "collision_rank_mod_degree_D_polynomials": 8,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 8
+    },
+    {
+      "ell": 17,
+      "s": 5,
+      "D": 7,
+      "jet_cutoff_inclusive": 43,
+      "rank": 40,
+      "collision_rank_mod_degree_D_polynomials": 32,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 32
+    },
+    {
+      "ell": 17,
+      "s": 5,
+      "D": 8,
+      "jet_cutoff_inclusive": 44,
+      "rank": 45,
+      "collision_rank_mod_degree_D_polynomials": 36,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 32
+    },
+    {
+      "ell": 19,
+      "s": 3,
+      "D": 1,
+      "jet_cutoff_inclusive": 21,
+      "rank": 6,
+      "collision_rank_mod_degree_D_polynomials": 4,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 4
+    },
+    {
+      "ell": 19,
+      "s": 3,
+      "D": 8,
+      "jet_cutoff_inclusive": 28,
+      "rank": 27,
+      "collision_rank_mod_degree_D_polynomials": 18,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 18
+    },
+    {
+      "ell": 19,
+      "s": 3,
+      "D": 9,
+      "jet_cutoff_inclusive": 29,
+      "rank": 30,
+      "collision_rank_mod_degree_D_polynomials": 20,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 18
+    },
+    {
+      "ell": 19,
+      "s": 5,
+      "D": 1,
+      "jet_cutoff_inclusive": 41,
+      "rank": 10,
+      "collision_rank_mod_degree_D_polynomials": 8,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 8
+    },
+    {
+      "ell": 19,
+      "s": 5,
+      "D": 8,
+      "jet_cutoff_inclusive": 48,
+      "rank": 45,
+      "collision_rank_mod_degree_D_polynomials": 36,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 36
+    },
+    {
+      "ell": 19,
+      "s": 5,
+      "D": 9,
+      "jet_cutoff_inclusive": 49,
+      "rank": 50,
+      "collision_rank_mod_degree_D_polynomials": 40,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 36
+    },
+    {
+      "ell": 23,
+      "s": 3,
+      "D": 1,
+      "jet_cutoff_inclusive": 25,
+      "rank": 6,
+      "collision_rank_mod_degree_D_polynomials": 4,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 4
+    },
+    {
+      "ell": 23,
+      "s": 3,
+      "D": 10,
+      "jet_cutoff_inclusive": 34,
+      "rank": 33,
+      "collision_rank_mod_degree_D_polynomials": 22,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 22
+    },
+    {
+      "ell": 23,
+      "s": 3,
+      "D": 11,
+      "jet_cutoff_inclusive": 35,
+      "rank": 36,
+      "collision_rank_mod_degree_D_polynomials": 24,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 22
+    },
+    {
+      "ell": 23,
+      "s": 5,
+      "D": 1,
+      "jet_cutoff_inclusive": 49,
+      "rank": 10,
+      "collision_rank_mod_degree_D_polynomials": 8,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 8
+    },
+    {
+      "ell": 23,
+      "s": 5,
+      "D": 10,
+      "jet_cutoff_inclusive": 58,
+      "rank": 55,
+      "collision_rank_mod_degree_D_polynomials": 44,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 44
+    },
+    {
+      "ell": 23,
+      "s": 5,
+      "D": 11,
+      "jet_cutoff_inclusive": 59,
+      "rank": 60,
+      "collision_rank_mod_degree_D_polynomials": 48,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 44
+    },
+    {
+      "ell": 29,
+      "s": 3,
+      "D": 1,
+      "jet_cutoff_inclusive": 31,
+      "rank": 6,
+      "collision_rank_mod_degree_D_polynomials": 4,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 4
+    },
+    {
+      "ell": 29,
+      "s": 3,
+      "D": 13,
+      "jet_cutoff_inclusive": 43,
+      "rank": 42,
+      "collision_rank_mod_degree_D_polynomials": 28,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 28
+    },
+    {
+      "ell": 29,
+      "s": 3,
+      "D": 14,
+      "jet_cutoff_inclusive": 44,
+      "rank": 45,
+      "collision_rank_mod_degree_D_polynomials": 30,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 28
+    },
+    {
+      "ell": 29,
+      "s": 5,
+      "D": 1,
+      "jet_cutoff_inclusive": 61,
+      "rank": 10,
+      "collision_rank_mod_degree_D_polynomials": 8,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 8
+    },
+    {
+      "ell": 29,
+      "s": 5,
+      "D": 13,
+      "jet_cutoff_inclusive": 73,
+      "rank": 70,
+      "collision_rank_mod_degree_D_polynomials": 56,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 56
+    },
+    {
+      "ell": 29,
+      "s": 5,
+      "D": 14,
+      "jet_cutoff_inclusive": 74,
+      "rank": 75,
+      "collision_rank_mod_degree_D_polynomials": 60,
+      "collision_rank_mod_degree_D_plus_s_minus_1": 56
+    }
+  ],
+  "short_native_minors": [
+    {
+      "s": 3,
+      "D": 4,
+      "ell": 101,
+      "number_of_initial_jets": 15,
+      "determinant_mod_ell": 74,
+      "functions": "t^a chi_ell(t)^j, ordered by j then a"
+    },
+    {
+      "s": 5,
+      "D": 4,
+      "ell": 101,
+      "number_of_initial_jets": 25,
+      "determinant_mod_ell": 11,
+      "functions": "t^a chi_ell(t)^j, ordered by j then a"
+    },
+    {
+      "s": 7,
+      "D": 4,
+      "ell": 101,
+      "number_of_initial_jets": 35,
+      "determinant_mod_ell": 22,
+      "functions": "t^a chi_ell(t)^j, ordered by j then a"
+    },
+    {
+      "s": 3,
+      "D": 20,
+      "ell": 101,
+      "number_of_initial_jets": 63,
+      "determinant_mod_ell": 59,
+      "functions": "t^a chi_ell(t)^j, ordered by j then a"
+    },
+    {
+      "s": 3,
+      "D": 4,
+      "ell": 13,
+      "number_of_initial_jets": 15,
+      "determinant_mod_ell": 6,
+      "functions": "t^a chi_ell(t)^j, ordered by j then a"
+    },
+    {
+      "s": 7,
+      "D": 4,
+      "ell": 13,
+      "number_of_initial_jets": 35,
+      "determinant_mod_ell": 6,
+      "functions": "t^a chi_ell(t)^j, ordered by j then a"
+    },
+    {
+      "s": 5,
+      "D": 10,
+      "ell": 101,
+      "number_of_initial_jets": 55,
+      "determinant_mod_ell": 79,
+      "functions": "t^a chi_ell(t)^j, ordered by j then a"
+    }
+  ],
+  "scope": "The full-jet theorem uses cutoff N >= D+n*delta. Shorter natural cutoffs listed here are individual tests only."
+}

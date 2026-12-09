@@ -1,0 +1,968 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,mathrsfs}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{xcolor}
+\usepackage{aliascnt}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\crefname{proposition}{proposition}{propositions}
+\Crefname{proposition}{Proposition}{Propositions}
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\crefname{lemma}{lemma}{lemmas}
+\Crefname{lemma}{Lemma}{Lemmas}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\crefname{corollary}{corollary}{corollaries}
+\Crefname{corollary}{Corollary}{Corollaries}
+\theoremstyle{remark}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+\crefname{remark}{remark}{remarks}
+\Crefname{remark}{Remark}{Remarks}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Span}{\operatorname{Span}}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\T}{\mathbb T}
+\newcommand{\hdeg}{\widehat{\deg}}
+\newcommand{\E}{\mathscr E}
+\newcommand{\Pcal}{\mathcal P}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={Higher Hasse contact and the irrationality of the 3-adic zeta value at 5},pdfauthor={Christopher D. Long}}
+\title{Higher Hasse contact and the irrationality of $\zeta_3(5)$}
+\author{Christopher D. Long}
+\date{Research draft after a source-level audit --- 7 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an arithmetic-holonomy argument for the irrationality of the
+Kubota--Leopoldt value $\zeta_3(5)$ in Calegari's normalization.  The global
+inputs are the overconvergent Eisenstein family, Buzzard's continuation
+theorem, and the scalar Bost--Charles/Calegari--Dimitrov--Tang slopes
+estimates.  The local input is a higher-contact construction on an explicit
+six-function scalar packet.  A polynomial contact of order $j$ with the
+modulo-$\ell$ Hasse relation simultaneously reduces all five raw integration
+depths to at most $5-j$.  A nested saturated contact flag and the finite
+denominator module of the actual scalar jets then bound all negative
+scalar-pivot increments, without a scalar Cartier-window assertion.
+For $\xi=1001/1000$ the resulting arithmetic type is
+$3322250063/756000000$.  A three-layer modular Jensen calculation gives a
+positive contradiction margin greater than $0.34631828$.  We give explicit
+scalar coordinates and a rational differential system, so no unspecified
+Tate-to-algebraic frame or vector-bundle norm comparison is an input.
+\end{abstract}
+
+\medskip
+\noindent\textbf{Status and scope.}
+This is an unrefereed research draft.  The accompanying exact computations
+check formulas and finite examples; they are not a formal verification of
+the proof.  The present argument concerns one value only.  It does not
+establish the earlier twenty-two-value or density-one claims.
+
+\begingroup\small
+\tableofcontents
+\endgroup
+\clearpage
+
+\section{Statement and proof architecture}
+
+We use the normalization in \cite[Theorem 2.3 and Lemma 2.4]{Calegari}, in
+which the weight-$-4$ Eisenstein specialization has constant term
+$\zeta_3(5)/2$.
+
+\begin{theorem}\label{thm:main}
+The $3$-adic number $\zeta_3(5)$ is irrational:
+\[
+ \zeta_3(5)\notin\Q.
+\]
+\end{theorem}
+
+Assume throughout the proof that
+\begin{equation}\label{eq:eta}
+ \eta=\zeta_3(5)/2\in\Q.
+\end{equation}
+The six scalar functions constructed below are then power series with rational coefficients,
+independent over $\Q(f)$, with meromorphic continuation on the common
+$3$-adic disc $|f|_3<3^6$ and on the stated complex modular templates.
+Their source of polynomial degree $D$ has rank $6(D+1)$.
+
+We construct local sublattices at auxiliary primes $\ell\le\xi D$ and
+bound scalar-pivot losses at $\ell>\xi D$.  With $S(\xi)$ the normalized
+source-index cost and $L(\xi)$ the normalized remaining finite-place cost,
+the scalar slopes argument gives
+\begin{equation}\label{eq:overview-slope}
+ 6\left(\Lambda-\frac{S(\xi)+L(\xi)}{18}\right)\le\E.
+\end{equation}
+For the complex radius $e^{-2\pi Y}$ and the limiting $3$-adic radius $3^6$,
+\[
+ \Lambda=6\log3-2\pi Y,\qquad
+ \E=\Lambda+C_3(Y).
+\]
+The local theorem and the explicit energy calculation make
+\eqref{eq:overview-slope} impossible.
+
+\paragraph{External inputs.}
+We use the following precisely identified results: Calegari's
+Eisenstein-family theorem and the level-$3$ geometry in
+\cite[Theorem 2.3, Lemma 2.4, and Section 3.2]{Calegari}; Buzzard's
+\cite[Theorem 5.2(2)]{Buzzard}; the classical Eisenstein congruences and
+valence formula; the Chudnovsky--Osgood zero estimate in
+\cite[Theorem 3.2.13]{CDT24}; and the scalar source-degree and local-height
+estimates used in \cite[Section 2.3 and Lemma 2.9]{CDT25}.  We derive the
+needed lattice variant of the latter in \cref{sec:slopes}.  In particular,
+we do not apply a published denominator-capping theorem to an unverified
+new capping pattern.
+
+\section{An explicit scalar packet at level three}\label{sec:packet}
+
+Let $q=e^{2\pi i\tau}$, $\theta=q\,d/dq$, and
+\begin{align}
+ f&=\left(\frac{\Delta(3\tau)}{\Delta(\tau)}\right)^{1/2}
+   =q\prod_{n\ge1}(1+q^n+q^{2n})^{12},\label{eq:f}\\
+ H&=\theta\log f
+   =\frac{3E_2(3\tau)-E_2(\tau)}2,\qquad
+ \delta=f\frac{d}{df}=H^{-1}\theta,\label{eq:H}\\
+ x&=-\frac{\theta H}{2H^2}.\label{eq:x}
+\end{align}
+Here $E_k$ denotes the normalized classical Eisenstein series, with constant
+term one.  Thus
+\[
+ f\in q+q^2\Z[[q]],\quad q(f)\in f+f^2\Z[[f]],\quad
+ H\in1+12q\Z[[q]],\quad H^{-1},x\in\Z[[q]].
+\]
+The inverse-coordinate assertion follows recursively from the leading
+coefficient one.  The assertion about $x$ uses that $\theta H$ is divisible
+by $12$.
+
+Put
+\begin{equation}\label{eq:K}
+ K=\eta+J,\qquad
+ J=\sum_{n\ge1}\left(\sum_{\substack{d\mid n\\3\nmid d}}d^{-5}\right)q^n.
+\end{equation}
+For $0\le i\le4$ define
+\begin{equation}\label{eq:Fi}
+ F_i=\sum_{j=i}^{4}(-1)^j\frac{24}{(4-j)!}\binom ji
+ H^{j-2}x^{j-i}\theta^{4-j}K.
+\end{equation}
+All factors in this definition are explicit scalar germs.  The packet is
+\begin{equation}\label{eq:packet}
+ 1,F_0,F_1,F_2,F_3,F_4.
+\end{equation}
+
+\subsection{The common contact polynomial}
+
+For $\lambda_i\in\Q[f]$ set
+\begin{equation}\label{eq:P}
+ P_\lambda(f,X)=\sum_{i=0}^{4}\binom4i\lambda_i(f)X^{4-i}.
+\end{equation}
+Write $\partial_X^{[k]}=(1/k!)\partial_X^k$.
+
+\begin{lemma}\label{lem:contraction}
+One has the exact identity
+\begin{equation}\label{eq:contraction}
+ \sum_{i=0}^{4}\lambda_iF_i
+ =\sum_{k=0}^{4}(-1)^{4-k}(4-k)!\,
+ H^{2-k}\partial_X^{[k]}P_\lambda(f,x)\,\theta^kK.
+\end{equation}
+At every $\ell\ge5$, the map \eqref{eq:P} identifies the integral coefficient
+source $(\Z_\ell[f]_{\le D})^5$ with
+$\Z_\ell[f]_{\le D}[X]_{\le4}$.
+\end{lemma}
+\begin{proof}
+In \eqref{eq:Fi} put $j=4-k$.  The coefficient identity
+\[
+ (4-k)!\binom4i\binom{4-i}{k}
+ =\frac{24}{k!}\binom{4-k}{i}
+\]
+gives \eqref{eq:contraction}.  The five factors $\binom4i$ have prime factors
+only $2$ and $3$, so they are units at the indicated auxiliary primes.
+\end{proof}
+
+\subsection{Rational differential equations}
+
+The modular curve $X_0(3)$ has two cusps, one elliptic point of order three,
+and Hauptmodul $f$.  The elliptic value is $f=-1/27$; the Fricke involution
+sends $f$ to $1/(729f)$.  These are the level-$3$ data used in
+\cite[Section 3.2]{Calegari}.
+
+\begin{lemma}\label{lem:rational-identities}
+The following identities hold:
+\begin{align}
+ C(f):=\frac{\theta^2H}{2H^3}
+       -\frac{3(\theta H)^2}{4H^4}
+     &=\frac{6f}{(1+27f)^2},\label{eq:C}\\
+ V(f):=\frac{\theta^5K}{H^3}
+     &=\frac{f(1+39f)}{(1+27f)^2},\label{eq:V}\\
+ x&=-\frac{E_2}{12H}+
+       \frac{1-81f}{12(1+27f)}.\label{eq:x-modular}
+\end{align}
+In particular the expression for $V$ does not depend on $\eta$.
+\end{lemma}
+\begin{proof}
+The derivative of the invariant function $f$ shows that $H$ is a weight-two
+modular form.  It is nonzero at both cusps, with
+$H|_2W_3=-H$.  At the elliptic point it vanishes to order two in the
+upper-half-plane coordinate.  The valence formula, whose total for a
+weight-two form on $\Gamma_0(3)$ is $2/3$, shows that it has no other zeros.
+
+The anomalous derivative terms in \eqref{eq:C} cancel under a modular
+transformation.  Thus $C$ is a weight-zero modular function.  It can have
+only a double pole in the coarse coordinate at $f=-1/27$.  It vanishes at
+$f=0$, and Fricke invariance gives vanishing at $f=\infty$.  Hence it is
+$c f/(1+27f)^2$.  Since $H=1+12q+36q^2+O(q^3)$, its first coefficient is
+$6q$, giving $c=6$.
+
+A direct divisor-sum calculation gives
+\begin{equation}\label{eq:evil}
+ \theta^5K=\frac{E_6(3\tau)-E_6(\tau)}{504}.
+\end{equation}
+This is a holomorphic weight-six form.  Its quotient by $H^3$ has at most a
+double pole at the elliptic value, is finite at infinity, and vanishes at
+$f=0$.  It therefore has the form $(af+bf^2)/(1+27f)^2$.
+Using $f=q+12q^2+O(q^3)$ and
+$\theta^5K=q+33q^2+O(q^3)$ gives $a=1,b=39$.
+
+Finally $T=\theta H-E_2H/6$ is the Serre derivative of $H$, a holomorphic
+weight-four form.  The function $-T/(2H^2)$ has at most one simple pole at
+the elliptic value and is finite at both cusps.  Its first two coefficients
+are $1/12-9q+O(q^2)$, determining it as
+$(1-81f)/(12(1+27f))$.  This proves \eqref{eq:x-modular}.
+The pole bounds here follow in the upper-half-plane coordinate, then are
+divided by the ramification index three at the elliptic point.
+\end{proof}
+
+\begin{proposition}\label{prop:system}
+The packet \eqref{eq:packet} satisfies the rational first-order system
+\begin{align}
+ \delta F_0&=V-CF_1,\label{eq:system0}\\
+ \delta F_i&=-(5-i)F_{i-1}-(i+1)CF_{i+1}
+                  &&(1\le i\le3),\label{eq:systemi}\\
+ \delta F_4&=-F_3.\label{eq:system4}
+\end{align}
+It is therefore holonomic over $\Q(f)$ under \eqref{eq:eta}.
+\end{proposition}
+\begin{proof}
+Use the exact differential rules
+\[
+ \delta H=-2Hx,\qquad \delta x=x^2-C,\qquad
+ \delta(\theta^kK)=H^{-1}\theta^{k+1}K,
+\]
+and differentiate \eqref{eq:Fi}, substituting \eqref{eq:evil} at order five.  Terms containing derivatives of $K$ of
+orders zero through four cancel according to adjacent binomial
+coefficients, leaving \eqref{eq:system0}--\eqref{eq:system4}.  This is also
+the scalar symmetric-fourth-power calculation: for $g=H^{1/2}$,
+\[
+ \delta^2g=Cg,
+\]
+and the homogeneous solutions have bottom coordinate $g^4P(\tau)$ for
+$\deg P\le4$.  An explicit check eliminating the other coordinates is
+\begin{align*}
+ F_4&=24G,&F_3&=-24\delta G,&F_2&=12\delta^2G-48CG,\\
+ F_1&=-4\delta^3G+16(\delta C)G+40C\delta G,\qquad&&&
+\end{align*}
+where $G=H^2K$, and
+\[
+ F_0=\delta^4G-4(\delta^2C)G-14(\delta C)\delta G
+       -16C\delta^2G+24C^2G.
+\]
+These formulas are obtained successively from the last three equations and
+agree term by term with \eqref{eq:Fi}.
+\end{proof}
+
+\subsection{Functional independence and continuation}
+
+\begin{proposition}\label{prop:independence}
+For every constant $\eta\in\C$, the six germs in \eqref{eq:packet} are
+linearly independent over $\C(f)$.
+\end{proposition}
+\begin{proof}
+The homogeneous rank-five part of \cref{prop:system} is the fourth symmetric
+power of the uniformizing rank-two system.  Indeed, two local solutions of
+$\delta^2g=Cg$ are $H^{1/2}$ and $\tau H^{1/2}$; their $\delta$-Wronskian is
+$1/(2\pi i)$.  The sign choices for $H^{1/2}$ disappear in the fourth
+symmetric power.  Its monodromy is the fourth symmetric power of
+$\Gamma_0(3)$, hence is irreducible: this group is Zariski dense in
+$\mathrm{SL}_2$.
+
+Let $S=(1,F_0,\ldots,F_4)$ be a branch of the affine system.  The span of
+its monodromy differences $\rho(\gamma)S-S$ is a monodromy-stable subspace
+of this homogeneous rank-five part.  If it were zero, $G=F_4/24$ would be
+single-valued in $f$, and $K=G/H^2$ would obey the weight-$-4$ modular
+transformation law on $\Gamma_0(3)$.
+
+This last possibility is impossible without any growth assumption at the
+cusps.  Since $W_3$ normalizes $\Gamma_0(3)$, the holomorphic function
+$K|_{-4}W_3$ would be periodic at infinity.  Its Laurent expansion in $q$
+would have a fifth Euler derivative with constant term zero.  Bol's
+chain-rule identity and \eqref{eq:evil}, on the other hand, give
+\[
+ \theta^5(K|_{-4}W_3)
+ =\frac{3^{-3}E_6(\tau)-3^3E_6(3\tau)}{504},
+\]
+whose constant term is $-13/243\ne0$.  Here
+$(F|_kW_3)(\tau)=3^{k/2}(3\tau)^{-k}F(-1/(3\tau))$.
+
+Thus the difference span is the whole homogeneous part.  Adding the first
+coordinate one gives a monodromy orbit spanning dimension six.  A rational
+covector over $\C(f)$ annihilating one branch would, by single-valuedness,
+annihilate every continuation, and therefore the entire fibre.  It is zero.
+\end{proof}
+
+\begin{proposition}\label{prop:continuation}
+Under \eqref{eq:eta}, all functions in \eqref{eq:packet} are meromorphic on
+$|f|_3<3^6$.  For every $0<r<1$ their pullbacks by $f(rz)$ are meromorphic
+on a neighborhood of the closed complex unit disc.  The common factor
+\begin{equation}\label{eq:clear}
+ w(f)=(1+27f)^4
+\end{equation}
+makes all these pullbacks holomorphic on every strict closed subdisc at
+$3$ and on each of the stated complex templates.
+\end{proposition}
+\begin{proof}
+Calegari's Eisenstein-family theorem identifies $K$ as the overconvergent
+weight-$-4$ form with $U_3$-eigenvalue one; the eigenvalue also follows
+immediately from $\sigma_{-5}^{(3)}(3n)=\sigma_{-5}^{(3)}(n)$.
+Buzzard's continuation theorem extends this form to $W_0(3)$.  In the
+Hauptmodul \eqref{eq:f}, the two ordinary components are $|f|_3\le1$ and
+$|f|_3\ge3^6$; the component at the Tate cusp together with the
+supersingular annulus is $|f|_3<3^6$, as in
+\cite[Section 3.2]{Calegari}.  One may first add a fixed sufficiently fine
+prime-to-$3$ level to apply \cite[Theorem 5.2(2)]{Buzzard}, and then descend.
+
+The product $G=H^2K$ has weight zero and is analytic on this disc.
+The formulas in the proof of \cref{prop:system} express the $F_i$ through
+$G$ and its $\delta$-derivatives, with possible poles only at $-1/27$,
+of orders at most four.  The factor $w$ clears them.
+
+At the complex place the series $K$ is holomorphic on $|q|<1$: its
+nonconstant coefficients are bounded by $\sum_{d\ge1}d^{-5}$.
+The only possible poles in \eqref{eq:Fi} come from $H$.  At an elliptic
+point $H$ has order two, $\theta H$ order one, and $x$ pole order three.
+Each term of $F_i$ has pole order at most eight in that local coordinate.
+The function $(1+27f)^4$ has zero order twelve there, and so clears all
+poles on each compact $q$-disc.  There are only finitely many such points
+on a compact subdisc.
+\end{proof}
+
+Multiplying the whole packet, including its first function, by $w$ is
+harmless for every local arithmetic estimate below: $w\in1+f\Z[f]$ and
+$w^{-1}\in\Z[[f]]$.  It acts on finite jets by an integral lower
+unitriangular matrix, preserves vanishing orders and leading coefficients,
+and leaves the finite denominator-module length unchanged.  We use this
+common multiplication only in the analytic slopes argument.
+
+\section{Higher Hasse contact on the explicit source}\label{sec:contact}
+
+All auxiliary primes in this section satisfy $\ell\ge5$ and $\ell\ne3$.
+The primes dividing the denominator of the fixed rational number $\eta$
+will be treated separately.
+
+\begin{lemma}[Hasse rationalization with a uniform degree bound]
+\label{lem:hasse}
+For every such $\ell$,
+\[
+ \bar x=\frac{a_\ell(f)}{b_\ell(f)}\in\F_\ell(f),\qquad b_\ell(0)\ne0,
+\]
+and the relatively prime numerator and denominator may be chosen with
+\begin{equation}\label{eq:delta-degree}
+ \delta_\ell:=\max(\deg a_\ell,\deg b_\ell)
+ \le \frac{\ell}{3}+C_0
+\end{equation}
+for an absolute constant $C_0$.
+\end{lemma}
+\begin{proof}
+The classical normalized Eisenstein congruences are
+\[
+ E_{\ell-1}\equiv1\pmod\ell,\qquad E_{\ell+1}\equiv E_2\pmod\ell.
+\]
+They follow from the Bernoulli congruences and Fermat's theorem on the
+Fourier coefficients; see \cite{Serre}.  By \eqref{eq:x-modular},
+\[
+ \bar x=-\frac{E_{\ell+1}}{12H E_{\ell-1}}
+       +\frac{1-81f}{12(1+27f)}\pmod\ell.
+\]
+The first quotient is a weight-zero modular function on $X_0(3)_{\F_\ell}$.
+The zero divisor of its denominator has orbifold degree
+$4(\ell+1)/12=(\ell+1)/3$.  It bounds the ordinary pole degree of the
+quotient on the coarse curve.  The second summand adds at most one pole.
+On the rational curve with coordinate $f$, pole degree is the maximum of
+the numerator and denominator degrees of a reduced rational function.
+This proves \eqref{eq:delta-degree}, for example with a fixed constant
+larger than two.  Regularity of the displayed $q$-series at the cusp
+ensures $b_\ell(0)\ne0$.
+\end{proof}
+
+Choose integral coefficient lifts of $a_\ell,b_\ell$ and define
+\begin{equation}\label{eq:Phi}
+ \Phi_\ell(f,X)=b_\ell(f)X-a_\ell(f).
+\end{equation}
+Then
+\[
+ \Phi_\ell(f(q),x(q))\in\ell\Z_\ell[[q]].
+\]
+No lift modulo $\ell^2$ of the Hasse relation is assumed.
+
+\begin{lemma}[Divided-derivative contact]\label{lem:contact}
+If $P=\Phi_\ell^jQ$ with integral polynomial coefficients, then
+\begin{equation}\label{eq:derivative-contact}
+ \partial_X^{[k]}P(f(q),x(q))
+ \in\ell^{\pos{j-k}}\Z_\ell[[q]].
+\end{equation}
+\end{lemma}
+\begin{proof}
+The divided Leibniz rule gives
+\[
+ \partial_X^{[k]}(\Phi_\ell^jQ)
+ =\sum_{u=0}^{\min(j,k)}\binom ju b_\ell^u\Phi_\ell^{j-u}
+                      \partial_X^{[k-u]}Q.
+\]
+Every specialized term contains at least $\pos{j-k}$ factors of $\ell$; divided derivatives of integral polynomials remain integral.
+\end{proof}
+
+For $1\le e\le5$, the raw row $R_e=\theta^{5-e}J$ satisfies
+\begin{equation}\label{eq:raw-denom}
+ n^e[q^n]R_e
+ =\sum_{\substack{d\mid n\\3\nmid d}}(n/d)^5\in\Z.
+\end{equation}
+In particular its coefficients through $N$ have valuation at least
+$-e\lfloor\log_\ell N\rfloor$.  The same holds after the integral
+substitution $q=q(f)$.
+
+Let
+\[
+ L_D^+=\bigl(\Z_\ell[f]_{\le D}\bigr)^5,
+ \qquad L_D=\Z_\ell[f]_{\le D}\oplus L_D^+,
+\]
+with evaluation by \eqref{eq:packet}.  Use \eqref{eq:P} to identify $L_D^+$
+with the polynomial box.
+For $1\le j\le4$ put
+\begin{equation}\label{eq:contact-flag}
+ K_j=\left\{\Phi_\ell^jQ:
+ \deg_XQ\le4-j,\quad \deg_fQ\le D-j\delta_\ell\right\},
+\end{equation}
+with the space interpreted as zero when the last bound is negative;
+set $K_0=L_D^+$ and $K_5=0$.
+
+\begin{proposition}\label{prop:flag}
+These modules form a nested saturated flag in $L_D^+$, with
+\begin{equation}\label{eq:flag-rank}
+ k_j:=\rank K_j=(5-j)\pos{D-j\delta_\ell+1}\quad(1\le j\le4),
+ \qquad k_0=5(D+1),\quad k_5=0.
+\end{equation}
+A single integral basis can be adapted to the whole flag.
+If $\eta\in\Z_\ell$, $b\ge1$, and $N<\ell^{b+1}$, the evaluation of a
+vector in $K_j$ through degree $N$ lies in
+\begin{equation}\label{eq:depth-reduction}
+ \ell^{-(5b-j)}\Z_\ell^{N+1}.
+\end{equation}
+For $b=1$, this is pole depth at most $5-j$.
+\end{proposition}
+\begin{proof}
+Multiplication by $\Phi_\ell^j$ is injective, as is its reduction, because
+$\bar\Phi_\ell\ne0$ and $\F_\ell[f,X]$ is a domain.  The latter assertion
+makes the image a saturated direct summand in the finite free polynomial
+box.  The ranks follow by counting monomials.  Multiplication by another
+$\Phi_\ell$ respects the two degree budgets, proving nesting.  A saturated
+flag over a discrete valuation ring admits an adapted basis.
+
+In the $k$th term of \eqref{eq:contraction},
+\eqref{eq:raw-denom} gives depth at most $(5-k)b$, while
+\cref{lem:contact} adds at least $\pos{j-k}$ to the valuation.  For
+$b\ge1$,
+\[
+ \pos{j-k}-(5-k)b\ge-5b+j.
+\]
+The factors $H^{2-k}$ and the polynomial coefficients are integral.  The
+constant term $\eta$ occurs only at $k=0$ and is integral.  This proves
+\eqref{eq:depth-reduction} with the entire scalar evaluation retained.
+\end{proof}
+
+\section{Actual scalar denominator modules}\label{sec:denom}
+
+The following elementary lattice lemma is the link to scalar Bost pivots.
+It makes no assertion about a short window for an individual pivot.
+
+\begin{lemma}\label{lem:scalar-index}
+Let $L$ be finite free over $\Z_\ell$ and let
+$E:L\otimes\Q_\ell\to\Q_\ell[[f]]$ be injective.  Suppose all its rational
+pivot orders are at most $N$.  For the primitive leading coefficient $c_i$
+on the $i$th saturated scalar-pivot quotient, put
+\[
+ P_\ell(L)=\sum_i\pos{-v_\ell(c_i)}.
+\]
+For the actual coefficient map $E_N$ through $f^N$, define
+\[
+ C_N(L)=\frac{E_N(L)+\Z_\ell^{N+1}}{\Z_\ell^{N+1}}.
+\]
+Then
+\begin{equation}\label{eq:scalar-index}
+ P_\ell(L)\le\len_{\Z_\ell}C_N(L).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The preimage $J$ of integral jets has finite index in $L$, and
+$L/J\simeq C_N(L)$.  Intersect $J$ with the saturated vanishing filtration
+of $L$.  On the $i$th rank-one graded piece this inclusion is multiplication
+by $\ell^{t_i}$ up to a unit, with $t_i\ge0$, and
+\[
+ \sum_i t_i=\len(L/J).
+\]
+The corresponding leading coefficient for $J$ is integral, so
+$v_\ell(c_i)+t_i\ge0$.  Sum $\pos{-v_\ell(c_i)}\le t_i$.
+\end{proof}
+
+\begin{remark}
+This is a total-length bound, not an identification of scalar-pivot depths
+with elementary-divisor depths.  In particular, it does not confuse a
+bound for a final determinant with a bound for the sum of negative
+increments of its prefix determinantal profile.
+\end{remark}
+
+\begin{proposition}[The contact-refined scalar tail bound]
+\label{prop:tail}
+Suppose $\ell\ge5$, $\eta\in\Z_\ell$, and $N<\ell^2$ contains all pivot
+orders.  For the unmodified source $L_D$ one has
+\begin{equation}\label{eq:tail}
+ P_\ell(L_D)\le
+ \sum_{a=1}^{5}\min\left\{\pos{N+1-\ell},\ 5(D+1)-k_{6-a}\right\}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+An integral basis adapted to \cref{prop:flag} gives generators of the
+finite denominator module whose allowed exponents are at most $5-j$ on
+each contact-$j$ direction.  Therefore the number of cyclic generators
+with exponent at least $a$ is at most $5(D+1)-k_{6-a}$.  The integral
+scalar block contributes no denominator.  A surjection from this direct
+sum of cyclic modules to $C_N(L_D)$ gives
+\[
+ \dim_{\F_\ell}\ell^{a-1}C_N(L_D)/\ell^aC_N(L_D)
+ \le5(D+1)-k_{6-a}.
+\]
+All coefficients below $\ell$ are integral, by \eqref{eq:raw-denom} and
+the integrality of every multiplier.  Thus $C_N(L_D)$ embeds into
+$(\ell^{-5}\Z_\ell/\Z_\ell)^{\pos{N+1-\ell}}$.  Its every graded layer
+has dimension at most $\pos{N+1-\ell}$, by elementary divisors over the
+DVR.  Sum the minimum of the two bounds over $a$, then apply
+\cref{lem:scalar-index}.
+\end{proof}
+
+\section{Prime summation and the exact arithmetic type}\label{sec:sum}
+
+Fix $1<\xi<4/3$ and let $N_0=\lfloor\xi D\rfloor$.
+By \cref{prop:independence,prop:system} and the Chudnovsky--Osgood theorem
+in \cite[Theorem 3.2.13]{CDT24}, the source has $6(D+1)$ distinct pivots and,
+for every fixed $\epsilon>0$, all of them lie below
+\begin{equation}\label{eq:pivot-range}
+ N_D=(6+\epsilon)D+O_\epsilon(1).
+\end{equation}
+The same bound is used explicitly in \cite[Section 2.3]{CDT25}.
+The rational source is not changed by any of the finite-index lattices
+below, so its pivot orders are unchanged.
+
+\subsection{Small primes and the source index}
+
+At every good auxiliary prime $\ell\le N_0$ let
+$b_\ell=\lfloor\log_\ell N_0\rfloor\ge1$.
+Scale each adapted contact-$j$ basis direction by $\ell^{5b_\ell-j}$,
+and leave the scalar block unchanged.  The logarithmic index of this
+lattice in the positive source is
+\begin{equation}\label{eq:local-index}
+ \left(25b_\ell(D+1)-\sum_{j=1}^{4}k_j\right)\log\ell.
+\end{equation}
+This formula charges every lattice restriction.  No archimedean cost is
+assigned to the entries of a chosen basis: with the source norm fixed,
+its covolume changes by exactly its index.
+
+At the finitely many excluded primes other than $3$ use the blanket
+scaling clearing $\eta$ and the raw denominators through $N_0$.  Its
+contribution is $O_\eta(D\log D)$.  At $3$ leave the source norm used for
+analytic continuation unchanged.  Omitting that one prime from the
+index sum changes its normalized limit by zero.  The finite collection
+of local lattices is the collection of completions of a global
+finite-index $\Z$-sublattice, by the Chinese remainder theorem.
+
+The prime number theorem, partial summation, and \eqref{eq:delta-degree}
+give the upper bound
+\begin{equation}\label{eq:S}
+ \log[L_D:J_D]\le S(\xi)D^2+o(D^2),\qquad
+ S(\xi)=25\xi-\sum_{j=1}^{4}(5-j)
+              \int_0^\xi(1-jx/3)_+\dd x.
+\end{equation}
+Indeed, $\sum_{\ell^b\le N_0}\log\ell=N_0+o(D)$ and
+\[
+ \sum_{\ell\le N_0}(D-j\ell/3)_+\log\ell
+ =D^2\int_0^\xi(1-jx/3)_+\dd x+o(D^2).
+\]
+The bounded degree error in \eqref{eq:delta-degree} costs only $O(D)$
+after this prime summation.  On the chosen interval,
+\begin{equation}\label{eq:S-closed}
+ S(\xi)=18\xi+\frac53\xi^2-\frac{11}{8}.
+\end{equation}
+
+The scaled lattice has integral evaluation through $N_0$.  For a pivot
+of order at most $N_D$, the remaining loss is at most
+$5\pos{\lfloor\log_\ell N_D\rfloor-b_\ell}$ per pivot.
+A nonzero excess at a small prime involves a proper prime power, hence
+$\ell\le\sqrt{N_D}$.  Summing over these primes and $6(D+1)$ pivots gives
+\begin{equation}\label{eq:small-residual}
+ O(D^{3/2}\log D)=o(D^2).
+\end{equation}
+This also absorbs the finitely many excluded-prime errors.  The inequality
+in \cref{prop:flag} with the larger exponent shows that the contact savings
+do not create an additional residual term.
+
+\subsection{Large primes and the scalar tail}
+
+At primes $\ell>N_0$ the source is unmodified.  For fixed $\epsilon$ and
+large $D$, \eqref{eq:pivot-range} gives $N_D<\ell^2$, so
+\cref{prop:tail} applies.  Write $x=\ell/D$.
+The normalized pole-grade capacities are bounded above by
+\begin{equation}\label{eq:capacities}
+ c_a(x)=5-(a-1)(1-(6-a)x/3)_+,
+ \qquad a=1,\ldots,5.
+\end{equation}
+First let $D\to\infty$ with $\epsilon$ fixed, and then let
+$\epsilon\downarrow0$.  The weighted prime number theorem and continuity
+of the finite piecewise-linear integrands give
+\begin{equation}\label{eq:L}
+ \limsup_{D\to\infty}\frac{1}{D^2}
+ \sum_{\ell>N_0}P_\ell(L_D)\log\ell
+ \le L(\xi):=\int_\xi^{6}\sum_{a=1}^{5}\min(6-x,c_a(x))\dd x.
+\end{equation}
+All primes here are auxiliary.  The finitely many bad ones have disappeared
+before the limit; for $\ell>N_D$ there is no denominator contribution.
+
+For $1\le x\le6$ the integrand is exactly
+\begin{equation}\label{eq:integrand}
+ \sum_{a=1}^{5}\min(6-x,c_a(x))=
+ \begin{cases}
+ 21+x/3,&1\le x\le4/3,\\
+ 25-8x/3,&4/3\le x\le15/7,\\
+ 30-5x,&15/7\le x\le6.
+ \end{cases}
+\end{equation}
+Thus
+\begin{equation}\label{eq:L-closed}
+ L(\xi)=\frac{1277}{21}-21(\xi-1)-\frac{\xi^2-1}{6}
+ \qquad(1<\xi<4/3).
+\end{equation}
+Define
+\begin{equation}\label{eq:tau}
+ \tau(\xi)=\frac{S(\xi)+L(\xi)}{18}
+ =\frac{13289}{3024}+\frac{(\xi-1)^2}{12}.
+\end{equation}
+In particular, for $\xi=1001/1000$,
+\begin{equation}\label{eq:exact-costs}
+ S=\frac{10987801}{600000},\quad
+ L=\frac{2553103993}{42000000},\quad
+ \tau=\frac{3322250063}{756000000}.
+\end{equation}
+The endpoint $\xi=1$ is not used.
+
+\section{Scalar holonomy with modified finite lattices}\label{sec:slopes}
+
+We spell out how the local construction enters the established scalar
+slopes method.  This is the norm-compatibility step, not a new assumption
+on an unspecified geometric source.
+
+Let $g_1,\ldots,g_m\in\Q[[f]]$ be holonomic and independent over $\Q(f)$.
+Suppose they have holomorphic pullbacks on closed discs for a complex
+map $\phi_\infty$ and the $p$-adic map $f=\alpha z$, where $|\alpha|_p=R$.
+Take the identity template at all remaining places.  Put
+\begin{align}
+ \Lambda&=\log|\phi_\infty'(0)|+\log R,\\
+ \E&=\iint_{\T^2}\log|\phi_\infty(z)-\phi_\infty(w)|
+                      \dd m(z)\dd m(w)+\log R.
+\end{align}
+Here $m$ in $\dd m$ is normalized Haar measure, not the packet rank.
+
+\begin{proposition}[Scalar lattice form of arithmetic holonomy]
+\label{prop:scalar-holonomy}
+Equip the coefficient source with the scalar Bost--Charles norms of
+\cite[Section 2.3]{CDT25}.  Assume $\Lambda>0$.  Suppose a finite-index lattice modification
+away from $p$ has logarithmic index at most $SD^2+o(D^2)$, and the sum of
+positive local scalar-pivot heights at the other finite places is at most
+$LD^2+o(D^2)$.  Then
+\begin{equation}\label{eq:scalar-holonomy}
+ m\left(\Lambda-\frac{2(S+L)}{m^2}\right)\le\E.
+\end{equation}
+The local indices and heights must be computed on the same modified
+coefficient lattice.
+\end{proposition}
+\begin{proof}
+Start with the abstract scalar coefficient source
+\[
+ E_D=\bigoplus_{i=1}^{m}y_i\Q[1/f]_{\le D},\qquad y_i\mapsto g_i.
+\]
+Use the Hermitian Bost--Charles metric at infinity.  At $p$ the norm of
+$y_i f^{-j}$ is $R^{-j}$; at the other finite places start with the unit
+coefficient lattice.  This is exactly the source in
+\cite[Section 2.3]{CDT25} with no approximation parameter and no preliminary
+LCM enlargements.  The arithmetic Hilbert--Samuel/Bost--Charles source
+formula used there (from \cite[Theorem 5.4.1 and Proposition 5.4.2]{BC}) gives
+\begin{equation}\label{eq:source-degree}
+ \hdeg E_D=\frac m2\E D^2+o(D^2).
+\end{equation}
+The new source $J_D$ has the same archimedean and $p$-adic norms and the
+prescribed finite lattices.  Its rational vector space and its rational
+vanishing filtration are unchanged.  Therefore
+\[
+ \hdeg J_D\ge(\tfrac m2\E-S)D^2+o(D^2).
+\]
+An arbitrary integral basis choice for a local lattice adds no further term.
+
+Normalize evaluation by multiplying by $f^D$, so its scalar leading orders
+are nonnegative.  The coefficient vector spaces are now the polynomial
+boxes used in the arithmetic sections, with their monomial order reversed;
+the reversal is integral unimodular.  Filter by actual vanishing order.
+There are $m(D+1)$ rank-one quotients, and their leading orders are distinct.
+The scalar zero estimate bounds all of them by $O(D)$.
+
+The complex local-height estimate is
+\cite[Lemma 2.9, with no approximation-error term]{CDT25}:
+\[
+ h_\infty(\psi_D^{(n)})
+ \le -n\log|\phi_\infty'(0)|+D\E_\infty+o(D),
+\]
+with errors summing to $o(D^2)$ over the $O(D)$ pivots.  At $p$, the maximum
+principle on $|f|_p\le R$ gives
+\[
+ h_p(\psi_D^{(n)})\le(D-n)\log R+O(1).
+\]
+One can see the latter directly: a unit source vector has coefficients of
+$f^{-j}$ bounded by $R^j$, so its normalized evaluation $f^D\sum P_i g_i$
+is bounded on the boundary by a fixed constant times $R^D$.
+These are estimates of operator norms on the actual source; restriction
+to a finite-index sublattice at other places does not alter them.
+
+At every remaining finite place, the integral norm of the actual
+rank-one quotient gives local height $-v_\ell(c_n)\log\ell$, bounded above
+by its positive part.  The stipulated bound is precisely on the sum of
+these positive parts.  Bost's slopes inequality, as used in
+\cite[Section 2.3]{CDT25}, now gives
+\[
+ (\tfrac m2\E-S)D^2
+ \le -\Lambda\sum_n n+m\E D^2+LD^2+o(D^2).
+\]
+Since $\sum_n n\ge m^2D^2/2+O(D)$, division by $D^2$ and passage to the
+limit proves \eqref{eq:scalar-holonomy}.
+For rational radii one may make a finite extension to realize $\alpha$;
+normalized degrees and absolute values give exactly the displayed formula.
+\end{proof}
+
+Apply this proposition with $m=6$, $p=3$, and the packet
+$w(1,F_0,\ldots,F_4)$.  All its hypotheses are now explicit:
+\cref{prop:independence,prop:system} give the rank and zero estimate;
+\cref{prop:continuation} gives the closed-disc pullbacks; the local source
+lattices are those of \cref{sec:sum}; and
+\eqref{eq:small-residual}, \eqref{eq:L} bound their actual finite heights.
+No vector-bundle scalarization and no scalar Cartier-window assertion is
+used.
+
+\section{Modular energy and the final strict inequality}\label{sec:energy}
+
+Let $r=e^{-2\pi Y}$ and $\phi_\infty(z)=f(rz)$, with $0<Y<1/3$.
+The following computation is included to fix every factor in the energy.
+
+\begin{lemma}\label{lem:jensen}
+One has
+\begin{equation}\label{eq:jensen}
+ \iint_{\T^2}\log|f(rz)-f(rw)|\dd m(z)\dd m(w)
+ =-2\pi Y+C_3(Y),
+\end{equation}
+where
+\begin{equation}\label{eq:collision}
+ C_3(Y)=4\pi\sum_{\substack{c\ge1\\3\mid c,\ cY<1}}
+ \frac{\varphi(c)}{c^2}
+ \left(\arccos(cY)-cY\sqrt{1-c^2Y^2}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The product for $f$ has no zero on $0<|q|<1$, so its logarithmic mean on
+$|q|=r$ is $\log r=-2\pi Y$.  Fix a generic
+$\tau=x+iY$, $0\le x<1$, and apply Jensen's formula in $q'$ to
+$f(q')-f(e^{2\pi i\tau})$.  The additional zeros inside $|q'|<r$ are the
+preimages corresponding to $\Gamma_\infty\backslash\Gamma_0(3)$ with
+$\Im(\gamma\tau)>Y$.  Apart from the identity term, represented on the
+boundary, they are indexed by lower rows $(c,d)$, with $c>0$, $3\mid c$,
+$(c,d)=1$.  Their Jensen contribution is
+\[
+ 2\pi Y\left(\frac1{(cx+d)^2+(cY)^2}-1\right)
+\]
+when $(cx+d)^2+(cY)^2<1$, and zero otherwise.
+
+For fixed $c$, summing primitive $d$ and integrating $x$ gives
+$\varphi(c)/c$ times the integral in $u=cx+d$ over the real line.  Writing
+$z=cY<1$, the relevant integral is
+\[
+ \int_{-\sqrt{1-z^2}}^{\sqrt{1-z^2}}
+ \left(\frac1{u^2+z^2}-1\right)\dd u
+ =\frac2z\arccos z-2\sqrt{1-z^2}.
+\]
+Multiplication by $2\pi Y\varphi(c)/c$ gives the summand in
+\eqref{eq:collision}.  Only $cY<1$ contributes.  Exceptional elliptic or
+boundary coincidences have measure zero; the logarithmic singularities
+are integrable, or equivalently one first uses nearby generic radii and
+passes to the limit.
+\end{proof}
+
+For $R<3^6$, \cref{prop:scalar-holonomy,lem:jensen} imply
+\[
+ 6\tau(\xi)\ge5(\log R-2\pi Y)-C_3(Y).
+\]
+Let $R\uparrow3^6$ after the $D$-limit.  Rationality therefore forces
+\begin{equation}\label{eq:required}
+ 5(6\log3-2\pi Y)-6\tau(\xi)-C_3(Y)\le0.
+\end{equation}
+Take
+\[
+ \xi=\frac{1001}{1000},\qquad Y=\frac1{10}.
+\]
+The only layers in \eqref{eq:collision} are $c=3,6,9$.
+With the exact value in \eqref{eq:exact-costs}, the attached integer-interval
+certificate gives
+\begin{align*}
+ 0.3463182814715660749834173369459867629
+ &<5(6\log3-\pi/5)-6\tau-C_3(1/10)\\
+ &<0.3463182814715660749834173369459867630.
+\end{align*}
+This contradicts \eqref{eq:required}, proving \cref{thm:main}.
+
+One need not use a boundary radius.  Already $R=3^{599/100}$ gives the
+strictly positive margin
+\[
+ 5\left(\frac{599}{100}\log3-\frac\pi5\right)-6\tau-C_3(1/10)
+ >0.2913876670.
+\]
+The same certificate verifies this inequality on a strict closed disc.
+
+\appendix
+\section{Certificate and audit record}
+
+The finite verifications are separate from the infinite arguments above.
+The package contains the following checks.
+
+\paragraph{Arithmetic and real intervals.}
+\path{verify_margin.py} reconstructs the four small-prime contact
+integrals and the three affine pieces of the large-prime integrand using
+\texttt{Fraction}.  It checks \eqref{eq:exact-costs} and
+\eqref{eq:tau}.  The real enclosures use integer intervals at scale
+$10^{90}$ with outward rounding.  The formulas are
+\[
+ \pi=16\arctan(1/5)-4\arctan(1/239),\qquad
+ \log3=2\operatorname{arctanh}(1/2),
+\]
+\[
+ \arccos z=2\arctan\sqrt{\frac{1-z}{1+z}}.
+\]
+The alternating arctangent remainder is bounded by the next term, the
+positive arctanh remainder by a geometric tail, and square roots by exact
+integer square root.  The resulting interval for the collision term is
+\[
+ C_3(1/10)=3.1033937329184393649192328953867894288\ldots.
+\]
+No binary floating-point operation is used in the certificate.
+
+\paragraph{Symbolic scalar-system check.}
+\path{verify_scalar_system.py} checks all five differential equations as
+identities in a formal differential polynomial ring, using
+$\delta H=-2Hx$, $\delta x=x^2-C$, and
+$\delta K_j=H^{-1}K_{j+1}$.  It also checks the fifteen binomial
+coefficient identities in the contraction formula.  The three modular
+rational identities are independently tested through eighty Fourier terms;
+their proofs remain the valence arguments in the text.
+
+\paragraph{Native contact tests.}
+The native verifier uses the actual level-$3$ series $f,H,x$ and the
+scalar contraction \eqref{eq:contraction}, modulo $\ell^6$.  It tests
+$j=1,2,3,4$ at the nine primes
+$5,7,11,13,17,19,23,29,31$, and three integral constants at each prime.
+All 108 finite tests pass.  The finite Pad\'e reconstruction used to
+obtain test relations is not the proof of \cref{lem:hasse}; that proof is
+the modular identity and valence calculation.
+
+\paragraph{Finite denominator matrices.}
+Eight native scalar matrices, with
+\[
+ (D,\ell)\in\{(5,7),(10,11),(20,17),(24,29)\},\qquad\eta\in\{0,1\},
+\]
+have their denominator-image elementary divisors computed exactly.  Their lengths are respectively $131,235,429,534$; the
+contact-tail upper bounds are $134,238,432,538$.  These are finite checks
+of the implementation, not asymptotic substitutes for \cref{prop:tail}.
+
+\paragraph{Which former interfaces have been replaced.}
+The formal-integral source is now the explicit polynomial box on
+\eqref{eq:packet}; its multipliers are displayed in
+\eqref{eq:contraction}.  The contact flag is literally a polynomial
+submodule, with saturation proved in \cref{prop:flag}.  The analytic
+comparison is the scalar lattice construction of
+\cref{prop:scalar-holonomy}, using the same coefficient lattice at every
+place.  The fixed clearing factor has constant term one.  No claim that
+Tate-frame entries are rational functions in characteristic zero is
+needed.  No bound on a scalar pivot's distance from a multiple of $\ell$
+is asserted.
+
+\paragraph{Limits of the audit.}
+The proof remains dependent on the explicitly cited classical continuation,
+zero-estimate, and scalar arithmetic-holonomy results.  The draft has not
+been refereed or formalized in a proof assistant.  The finite tests do not
+certify those external results or replace the proofs in this draft.
+
+\begingroup\raggedright
+\begin{thebibliography}{9}
+\bibitem{Calegari}
+F.~Calegari, \emph{Irrationality of certain $p$-adic periods for small $p$},
+Int. Math. Res. Not. 2005, no.~20, 1235--1249.
+\href{https://doi.org/10.1155/IMRN.2005.1235}{doi:10.1155/IMRN.2005.1235};
+\href{https://arxiv.org/abs/math/0408214}{arXiv:math/0408214}.
+
+\bibitem{Buzzard}
+K.~Buzzard, \emph{Analytic continuation of overconvergent eigenforms},
+J. Amer. Math. Soc. \textbf{16} (2003), 29--55.
+\href{https://doi.org/10.1090/S0894-0347-02-00405-8}{doi:10.1090/S0894-0347-02-00405-8}.
+
+\bibitem{Serre}
+J.-P.~Serre, \emph{Formes modulaires et fonctions z\^eta $p$-adiques},
+in Modular Functions of One Variable III, Lecture Notes in Mathematics
+\textbf{350}, Springer, 1973, 191--268.
+\href{https://doi.org/10.1007/978-3-540-37802-0_4}{doi:10.1007/978-3-540-37802-0\_4}.
+
+\bibitem{CDT24}
+F.~Calegari, V.~Dimitrov, and Y.~Tang,
+\emph{The linear independence of $1$, $\zeta(2)$, and $L(2,\chi_{-3})$},
+\href{https://arxiv.org/abs/2408.15403}{arXiv:2408.15403},
+version~2, 16 September 2024.
+
+\bibitem{CDT25}
+F.~Calegari, V.~Dimitrov, and Y.~Tang,
+\emph{Arithmetic holonomy bounds and effective Diophantine approximation},
+\href{https://arxiv.org/abs/2510.04156}{arXiv:2510.04156},
+version~1, 5 October 2025.
+
+\bibitem{BC}
+J.-B.~Bost and F.~Charles,
+\emph{Quasi-projective and formal-analytic arithmetic surfaces},
+\href{https://arxiv.org/abs/2206.14242}{arXiv:2206.14242}.
+\end{thebibliography}
+\endgroup
+\end{document}
